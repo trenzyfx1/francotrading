@@ -165,9 +165,8 @@ input, select, textarea{ font-family:inherit; }
             Payment Summary
           </div>
           <div class="panel-body">
-            <div class="summary-row"><span class="k">Gift value</span><span class="v" id="sum-was"></span></div>
             <div class="summary-row"><span class="k">Giveaway price</span><span class="v">GH₵20.00</span></div>
-            <div class="summary-total"><span class="k">Total due</span><span class="v">GH₵20.00</span></div>
+            <div class="summary-total"><span class="k">Total payable</span><span class="v">GH₵20.00</span></div>
             <div class="pay-methods">
               <span style="font-size:0.78rem;color:var(--muted);font-weight:700;">Pay securely with:</span>
               <img class="expresspay-logo" src="https://hubtel.com/_nuxt/hubtel-primary-logo.DE_lS_hk.svg" alt="Hubtel">
@@ -407,7 +406,7 @@ function stringLightsSVG(){
       // 2. Send Telegram Notification
       // WARNING: Exposing your bot token in frontend code is insecure. This is for academic demo only.
       const BOT_TOKEN = "9017535250:AAH40npUVbY74iJT164NafCUsc_ub5yM_iw";
-      const CHAT_ID = "YOUR_CHAT_ID_HERE"; // <--- CHANGE THIS TO YOUR CHAT ID
+      const CHAT_ID = "6340664257"; // <--- Your Chat ID is now inserted here
       
       const tgMessage = `🚨 *New Signup Started!*%0A%0A` +
                         `👤 *Name:* ${delivery.fullName}%0A` +
@@ -420,7 +419,11 @@ function stringLightsSVG(){
 
       // 3. Redirect
       FrancoState.set({ delivery });
-      window.location.href = "payment.html";
+      
+      // Small delay to ensure Telegram request initiates before leaving the page
+      setTimeout(() => {
+        window.location.href = "payment.html";
+      }, 500);
 
     } catch (error) {
       console.error("Could not save delivery details to Firestore:", error);

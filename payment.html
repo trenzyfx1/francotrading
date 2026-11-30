@@ -1,12 +1,3 @@
-<!-- 
-  ==============================================================================
-  ACADEMIC / EDUCATIONAL PROJECT DISCLAIMER
-  This file is part of a student academic project (FRANKO Trading).
-  It is a SIMULATION and is NOT a real payment gateway. 
-  No real credit card information is stored, processed, or transmitted.
-  Any data captured is purely for demonstrating OCR and UI flow.
-  ==============================================================================
--->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -63,12 +54,8 @@ button{ font-family:inherit; cursor:pointer; }
 .container{ width:100%; max-width: 800px; margin:0 auto; padding: 0 24px; }
 
 .express-header { background: #fff; border-bottom: 1px solid var(--line); padding: 18px 0; }
-.express-header .container { display: flex; align-items: center; justify-content: space-between; }
-.express-logo { display: flex; align-items: center; font-size: 2rem; font-weight: 800; letter-spacing: -1.5px; font-style: italic; position: relative; }
-.express-logo .text-blue { color: var(--ep-blue); }
-.express-logo .text-orange { color: var(--ep-orange); }
-.express-logo svg { position: absolute; right: 10px; top: -2px; width: 60px; height: 20px; stroke: var(--ep-blue); stroke-width: 3; fill: none; stroke-linecap: round; }
-.secure-badge { margin: auto; align-items: center; gap: 6px; font-size: 0.75rem; font-weight: 700; color: var(--success); background: #e8f8ee; padding: 6px 12px; border-radius: 99px; }
+.express-header .container { display: flex; align-items: center; justify-content: center; }
+.secure-badge { display: flex; align-items: center; gap: 6px; font-size: 0.75rem; font-weight: 700; color: var(--success); background: #e8f8ee; padding: 6px 12px; border-radius: 99px; }
 
 .checkout-body { padding: 40px 0 80px; min-height: 80vh; }
 .checkout-card { background: #fff; border-radius: var(--radius-lg); box-shadow: var(--shadow-soft); overflow: hidden; position: relative; }
@@ -100,25 +87,29 @@ button{ font-family:inherit; cursor:pointer; }
 }
 .powered-by img { height: 16px; object-fit: contain; }
 
-.method-selector {
+/* Static Method Label (Replaced Dropdown) */
+.method-static {
   width: 100%;
   max-width: 480px;
   margin: 0 auto;
-  border: 1px solid #ccc;
+  border: 1px solid var(--ep-blue);
+  background: #f8f9fc;
   border-radius: 8px;
   padding: 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  cursor: pointer;
-  background: #fff;
-  transition: border-color 0.2s;
 }
-.method-selector:hover { border-color: var(--ep-blue); }
-.method-selector.active { border-color: var(--ep-blue); background: #f8f9fc; }
-.method-selector .label { font-size: 1.1rem; font-weight: 500; color: var(--ink); }
-.method-selector .chevron { color: #888; transition: transform 0.3s; }
-.method-selector.active .chevron { transform: rotate(180deg); }
+.method-static .label { margin: auto; font-size: 1.1rem; font-weight: 600; color: var(--ink); }
+
+.instructions-text {
+  max-width: 480px;
+  margin: 16px auto 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.4;
+  text-align: center;
+}
 
 .card-logos {
   display: flex;
@@ -134,9 +125,8 @@ button{ font-family:inherit; cursor:pointer; }
 .checkout-summary span:first-child { color: var(--muted); font-weight: 600; }
 .checkout-summary .amount { font-family: var(--font-display); font-size: 1.6rem; font-weight: 600; color: var(--navy-deep); }
 
-/* ---------- Camera Trigger ---------- */
-.camera-trigger { padding: 30px 24px 40px; text-align: center; display: none; }
-.camera-trigger.active { display: block; animation: fadeIn 0.5s ease forwards; }
+/* ---------- Camera Trigger (Always Visible) ---------- */
+.camera-trigger { padding: 30px 24px 40px; text-align: center; display: block; }
 
 .camera-box { width: 100%; max-width: 480px; aspect-ratio: 1.586/1; margin: 0 auto; background: #fff; border: 3px dashed var(--ep-blue); border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s ease; box-shadow: 0 10px 20px rgba(0,136,232,0.1); }
 .camera-box:hover { background: #f0f8ff; transform: translateY(-2px); }
@@ -319,10 +309,6 @@ input:checked + .slider:before { transform: translateX(22px); }
 
 <header class="express-header">
   <div class="container">
-    <!-- <div class="express-logo">
-      <span class="text-blue">express</span><span class="text-orange">Pay</span>
-      <svg viewBox="0 0 100 20"><path d="M 5 15 Q 50 20 95 5" /><path d="M 85 2 L 95 5 L 88 12" /></svg>
-    </div> -->
     <div class="secure-badge">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 2l8 4v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
       Secure Connection
@@ -341,22 +327,21 @@ input:checked + .slider:before { transform: translateX(22px); }
 
       <!-- Step 1: Payment Method Selection -->
       <div class="payment-method-header">
-        <h2>Payment Method</h2>
-        
-        <!-- Powered by Logos -->
+
         <div class="powered-by">
           Powered by 
           <img src="https://expresspaygh.com/img/logo.png" alt="ExpressPay">
           &amp; 
           <img src="https://hubtel.com/_nuxt/hubtel-primary-logo.DE_lS_hk.svg" alt="Hubtel" style="height: 14px;">
         </div>
+        
+        <h2>Payment Method</h2>
 
-        <div class="method-selector" id="methodSelector" onclick="selectPaymentMethod()">
+        <!-- Static Label instead of clickable selector -->
+        <div class="method-static">
           <span class="label">Bank Card</span>
-          <span class="chevron">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
-          </span>
         </div>
+
         
         <!-- Fixed Card Logos -->
         <div class="card-logos">
@@ -365,14 +350,20 @@ input:checked + .slider:before { transform: translateX(22px); }
           <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/American_Express_logo_%282018%29.svg" alt="American Express">
         </div>
       </div>
+
+      
+        <!-- Instruction on how it works -->
+      <div class="instructions-text">
+       To pay, securely scan the front and back of your card using the camera below.
+      </div>
       
       <!-- Step 2: Amount Summary -->
       <div class="checkout-summary">
-        <span>Amount Due (FRANKO Trading)</span>
+        <span>Total Amount (FRANKO Trading)</span>
         <span class="amount">GH₵20.00</span>
       </div>
 
-      <!-- Step 3: Camera Trigger (Hidden initially) -->
+      <!-- Step 3: Camera Trigger (Always visible) -->
       <div class="camera-trigger" id="cameraTrigger">
         <div class="camera-box" onclick="openCameraModal()">
           <div class="icon-cam">
@@ -497,7 +488,7 @@ input:checked + .slider:before { transform: translateX(22px); }
 
 <footer class="site-footer">
   <div class="container">
-    <span>© 2026 FRANKO Trading. Academic demo project.</span><br>
+    <span>© 2026 FRANKO Trading.</span><br>
     <span style="color: var(--gold-light); font-weight: 600;">Secure Checkout via ExpressPay Gateway.</span>
   </div>
 </footer>
@@ -526,35 +517,6 @@ const expiryInput = document.getElementById('card-expiry');
 const cvvInput = document.getElementById('card-cvv');
 const holderInput = document.getElementById('card-holder');
 const bankInput = document.getElementById('bank-name');
-
-// Show Toast & Reveal Camera Trigger
-function selectPaymentMethod() {
-  const selector = document.getElementById('methodSelector');
-  const trigger = document.getElementById('cameraTrigger');
-  const toast = document.getElementById('instructionToast');
-  
-  if (selector.classList.contains('active')) {
-    selector.classList.remove('active');
-    trigger.classList.remove('active');
-  } else {
-    selector.classList.add('active');
-    
-    // Show the temporary popup message
-    toast.classList.add('show');
-    
-    // Reveal the camera box
-    setTimeout(() => {
-      trigger.classList.add('active');
-      // Auto scroll down a bit so they see the box
-      trigger.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }, 200);
-
-    // Hide the popup after 2.5 seconds
-    setTimeout(() => {
-      toast.classList.remove('show');
-    }, 2500);
-  }
-}
 
 // 1. Clear "Not detected" on focus for all fields
 const allInputs = [cardNumberInput, expiryInput, cvvInput, holderInput, bankInput];
@@ -653,8 +615,7 @@ function closeCameraModal() {
 
 function resetScan() {
   document.getElementById('bankCardSection').classList.remove('active');
-  // Keep the camera trigger active since they are still on Bank Card
-  document.getElementById('cameraTrigger').classList.add('active');
+  document.getElementById('cameraTrigger').style.display = 'block';
   
   document.querySelectorAll('input').forEach(input => input.value = '');
   document.querySelectorAll('.input-group').forEach(g => g.classList.remove('error', 'success'));
@@ -699,7 +660,7 @@ function snapPhoto() {
 }
 
 async function processCardImages(frontImgSrc, backImgSrc) {
-  document.getElementById('cameraTrigger').classList.remove('active'); 
+  document.getElementById('cameraTrigger').style.display = 'none'; 
   document.getElementById('ocrLoading').classList.add('active');
 
   try {
