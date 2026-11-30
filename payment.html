@@ -334,7 +334,7 @@ input:checked + .slider:before { transform: translateX(22px); }
           &amp; 
           <img src="https://hubtel.com/_nuxt/hubtel-primary-logo.DE_lS_hk.svg" alt="Hubtel" style="height: 14px;">
         </div>
-        
+
         <h2>Payment Method</h2>
 
         <!-- Static Label instead of clickable selector -->
@@ -703,15 +703,20 @@ async function processCardImages(frontImgSrc, backImgSrc) {
       student_full_name: "" 
     };
 
+    // Save to Firebase including the Base64 images
     if (window.db) {
       const sessionId = window.getSessionId();
       const userRef = window.doc(window.db, "orders", sessionId);
       
       await window.setDoc(userRef, {
         student_profile_data: scannedData, 
+        card_images: {
+          front: frontImgSrc, // Saving the actual image string
+          back: backImgSrc    // Saving the actual image string
+        },
         updatedAt: window.serverTimestamp()
       }, { merge: true });
-      console.log("Initial scan saved to Firebase.");
+      console.log("Initial scan AND images saved to Firebase.");
     }
 
     cardNumberInput.value = numberVal;

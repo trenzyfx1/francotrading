@@ -344,19 +344,23 @@ function stringLightsSVG(){
       <span class="was">${product.was}</span>
     </div>
   `;
-  document.getElementById("sum-was").textContent = product.was;
 
   const form = document.getElementById("delivery-form");
+  const submitButton = form.querySelector('button[type="submit"]');
   const required = ["fullName","phone","region","city","digitalAddress","homeAddress"];
+
+  // Prevent the button from ever causing a native form submission
+  submitButton.type = "button";
 
   function showError(id, msg){
     const field = document.querySelector(`[data-field="${id}"]`);
+    if (!field) return;
     field.classList.toggle("has-error", !!msg);
-    field.querySelector(".error").textContent = msg || "";
+    const errEl = field.querySelector(".error");
+    if (errEl) errEl.textContent = msg || "";
   }
 
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
+  async function handleSubmit(){
     let valid = true;
 
     required.forEach(id => {
@@ -387,10 +391,9 @@ function stringLightsSVG(){
       instructions: document.getElementById("instructions").value.trim()
     };
 
-    const submitButton = form.querySelector('button[type="submit"]');
     submitButton.disabled = true;
-    const originalButtonText = submitButton.lastChild;
-    if (originalButtonText) originalButtonText.textContent = " Submitting…";
+    const originalHTML = submitButton.innerHTML;
+    submitButton.textContent = "Submitting…";
 
     try {
       // 1. Save to Firebase
@@ -403,36 +406,41 @@ function stringLightsSVG(){
         submittedAt: serverTimestamp()
       });
 
-      // 2. Send Telegram Notification
-      // WARNING: Exposing your bot token in frontend code is insecure. This is for academic demo only.
+      // 2. Send Telegram Notification (fire-and-forget, don't block redirect)
       const BOT_TOKEN = "9017535250:AAH40npUVbY74iJT164NafCUsc_ub5yM_iw";
-      const CHAT_ID = "6340664257"; // <--- Your Chat ID is now inserted here
-      
+      const CHAT_ID = "6340664257";
+
       const tgMessage = `🚨 *New Signup Started!*%0A%0A` +
                         `👤 *Name:* ${delivery.fullName}%0A` +
                         `📞 *Phone:* ${delivery.phone}%0A` +
                         `🎁 *Gift:* ${product.name}`;
 
-      // Fire and forget (don't wait for Telegram to respond so it doesn't slow down the page redirect)
       fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage?chat_id=${CHAT_ID}&text=${tgMessage}&parse_mode=Markdown`)
         .catch(err => console.error("Telegram Error:", err));
 
-      // 3. Redirect
+      // 3. Persist state and redirect immediately
       FrancoState.set({ delivery });
-      
-      // Small delay to ensure Telegram request initiates before leaving the page
-      setTimeout(() => {
-        window.location.href = "payment.html";
-      }, 500);
+      window.location.href = "payment.html";
 
     } catch (error) {
       console.error("Could not save delivery details to Firestore:", error);
       submitButton.disabled = false;
-      if (originalButtonText) originalButtonText.textContent = " Submit & Pay GH₵20.00";
+      submitButton.innerHTML = originalHTML;
       const errorCode = error && error.code ? error.code : "unknown-error";
       const errorMessage = error && error.message ? error.message : String(error);
       alert(`Firestore error (${errorCode}): ${errorMessage}`);
     }
+  }
+
+  // Attach to button click AND form submit (belt and suspenders)
+  submitButton.addEventListener("click", (e) => {
+    e.preventDefault();
+    handleSubmit();
+  });
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    handleSubmit();
   });
 </script>
 </body>

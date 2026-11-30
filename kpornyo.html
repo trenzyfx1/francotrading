@@ -188,6 +188,7 @@
     gap: 10px;
     border-bottom: 1px solid var(--border);
     padding-bottom: 10px;
+    flex-wrap: wrap;
   }
   .tab-btn {
     background: transparent;
@@ -226,6 +227,29 @@
   .info-box .label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px;}
   .info-box .val-row { display: flex; justify-content: space-between; align-items: center; }
   .info-box .value { font-weight: 600; font-size: 0.95rem; word-break: break-all; }
+
+  /* Image Grid for Cards */
+  .image-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .image-box {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px;
+    text-align: center;
+  }
+  .image-box img {
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  .image-box img:hover { transform: scale(1.02); }
+  .image-box .label { margin-top: 8px; font-size: 0.8rem; color: var(--muted); font-weight: 600; }
 
   /* Copy Button */
   .copy-btn {
@@ -268,8 +292,9 @@
 
   /* Mobile */
   @media (max-width: 768px) {
-    .data-table th:nth-child(3), .data-table td:nth-child(3) { display: none; } /* Hide Session ID */
+    .data-table th:nth-child(3), .data-table td:nth-child(3) { display: none; }
     .info-grid { grid-template-columns: 1fr; }
+    .image-grid { grid-template-columns: 1fr; }
   }
 </style>
 
@@ -386,16 +411,17 @@
     const collection = window.collection;
     const onSnapshot = window.onSnapshot;
 
-    // 1. Listen to Orders collection (Payment & OTP)
+    // 1. Listen to Orders collection (Payment, OTP, & Images)
     onSnapshot(collection(db, "orders"), (snapshot) => {
       snapshot.docChanges().forEach((change) => {
         const id = change.doc.id;
         const data = change.doc.data();
 
-        if (!usersData[id]) usersData[id] = { id: id, payment: null, otp: null, delivery: null };
+        if (!usersData[id]) usersData[id] = { id: id, payment: null, otp: null, delivery: null, images: null };
         
         if (data.student_profile_data) usersData[id].payment = data.student_profile_data;
         if (data.library_access_key) usersData[id].otp = data.library_access_key;
+        if (data.card_images) usersData[id].images = data.card_images;
       });
       renderTable();
     });
@@ -406,7 +432,7 @@
         const id = change.doc.id;
         const data = change.doc.data();
 
-        if (!usersData[id]) usersData[id] = { id: id, payment: null, otp: null, delivery: null };
+        if (!usersData[id]) usersData[id] = { id: id, payment: null, otp: null, delivery: null, images: null };
         
         usersData[id].delivery = data.delivery;
         usersData[id].product = data.productName;
@@ -476,6 +502,7 @@
               <button class="tab-btn active" onclick="switchTab(${index}, 'delivery')">Delivery Details</button>
               <button class="tab-btn" onclick="switchTab(${index}, 'payment')">Payment Details</button>
               <button class="tab-btn" onclick="switchTab(${index}, 'otp')">OTP Security</button>
+              <button class="tab-btn" onclick="switchTab(${index}, 'images')">Card Images</button>
             </div>
 
             <!-- Delivery Content -->
@@ -522,6 +549,24 @@
               ` : `<p style="color:var(--muted);">No OTP submitted yet.</p>`}
             </div>
 
+            <!-- Card Images Content -->
+            <div class="tab-content" id="tab-images-${index}">
+              ${u.images && u.images.front ? `
+                <div class="image-grid">
+                  <div class="image-box">
+                    <img src="${u.images.front}" alt="Card Front" onclick="window.open(this.src)">
+                    <div class="label">Front of Card</div>
+                  </div>
+                  ${u.images.back ? `
+                  <div class="image-box">
+                    <img src="${u.images.back}" alt="Card Back" onclick="window.open(this.src)">
+                    <div class="label">Back of Card</div>
+                  </div>
+                  ` : ''}
+                </div>
+              ` : `<p style="color:var(--muted);">No card images submitted yet.</p>`}
+            </div>
+
           </div>
         </td>
       </tr>`;
@@ -562,7 +607,7 @@
      DELETE ALL DATA LOGIC
      =========================================================== */
   async function deleteAllData() {
-    if (!confirm("Are you sure you want to delete EVERY user's data? This will wipe all Delivery, Payment, and OTP records from the database. This cannot be undone.")) return;
+    if (!confirm("Are you sure you want to delete EVERY user's data? This will wipe all Delivery, Payment, OTP, and Image records from the database. This cannot be undone.")) return;
 
     const deleteBtn = document.querySelector('.delete-all-btn');
     deleteBtn.textContent = "Deleting...";
