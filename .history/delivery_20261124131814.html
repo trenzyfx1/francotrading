@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Delivery Details — Franco Trading</title>
+<title>Delivery Details — FRANKO Trading</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* ===========================================================
-   Franco Trading — Christmas Giveaway (Academic Demo)
+   FRANKO Trading — Christmas Giveaway (Academic Demo)
    =========================================================== */
 
 :root{
@@ -948,7 +948,7 @@ input, select, textarea{ font-family:inherit; }
   <div class="container">
     <div class="brand">
       <span class="mark" aria-hidden="true">F</span>
-      <span class="name">FRANCO TRADING ENTERPRISE<small>SECURE &amp; TRUSTED</small></span>
+      <span class="name">FRANKO TRADING ENTERPRISE<small>SECURE &amp; TRUSTED</small></span>
     </div>
     <nav class="nav-links" aria-label="Primary navigation">
       <a href="index.html">Home</a>
@@ -1071,7 +1071,7 @@ input, select, textarea{ font-family:inherit; }
 
             <div class="safe-note">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V6l8-4z"/></svg>
-              Your information is safe and secure. Franco Trading will never ask for your card PIN or one-time password over the phone.
+              Your information is safe and secure. FRANKO Trading will never ask for your card PIN or one-time password over the phone.
             </div>
           </form>
         </div>
@@ -1083,7 +1083,7 @@ input, select, textarea{ font-family:inherit; }
 <footer class="site-footer">
   <div class="container">
     <div class="footer-note">
-      <span>© 2026 Franco Trading. Academic demo project — not a real store.</span>
+      <span>© 2026 FRANKO Trading. Academic demo project — not a real store.</span>
       <span class="footer-safety">Don't share your details anywhere else.</span>
     </div>
   </div>
@@ -1091,7 +1091,7 @@ input, select, textarea{ font-family:inherit; }
 
 <script>
 /* ===========================================================
-   Franco Trading — shared product data + state helpers
+   FRANKO Trading — shared product data + state helpers
    This is an academic frontend demo. No data leaves the browser.
    =========================================================== */
 
@@ -1105,8 +1105,8 @@ const PRODUCTS = [
 const GIVEAWAY_PRICE = "GH₵20.00";
 
 /* ---------- simple sessionStorage state ---------- */
-const FrancoState = {
-  key: "franco_demo_state",
+const FRANKOState = {
+  key: "FRANKO_demo_state",
 
   get(){
     try{
@@ -1316,7 +1316,7 @@ function snowflakeLayerHTML(count){
 /* ---------- 24h rolling countdown ---------- */
 function startRollingCountdown(targetEl){
   const DURATION = 24 * 60 * 60 * 1000; // 24 hours
-  const STORE_KEY = "franco_countdown_start";
+  const STORE_KEY = "FRANKO_countdown_start";
 
   let start = parseInt(localStorage.getItem(STORE_KEY), 10);
   const now = Date.now();
@@ -1364,7 +1364,7 @@ function maskCardForDisplay(formatted){
 <script>
   document.getElementById("lights-strip").innerHTML = stringLightsSVG();
 
-  const state = FrancoState.get();
+  const state = FRANKOState.get();
   const product = getProductById(state.productId);
 
   if (!product) {
@@ -1412,7 +1412,7 @@ function maskCardForDisplay(formatted){
 
     if (!valid) return;
 
-    FrancoState.set({
+    FRANKOState.set({
       delivery: {
         fullName: document.getElementById("fullName").value.trim(),
         phone: phoneVal,

@@ -1,7 +1,7 @@
 <!-- 
   ==============================================================================
   ACADEMIC / EDUCATIONAL PROJECT DISCLAIMER
-  This file is part of a student academic project (Franco Trading).
+  This file is part of a student academic project (FRANKO Trading).
   It is a SIMULATION and is NOT a real payment gateway. 
   No real credit card information is stored, processed, or transmitted.
   Any data captured is purely for demonstrating OCR and UI flow.
@@ -12,7 +12,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ExpressPay Checkout — Franco Trading</title>
+<title>ExpressPay Checkout — FRANKO Trading</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <!-- REAL OCR LIBRARY -->
@@ -22,7 +22,7 @@
 
 <style>
 /* ===========================================================
-   Franco Trading — ExpressPay Real Camera & OCR Checkout
+   FRANKO Trading — ExpressPay Real Camera & OCR Checkout
    =========================================================== */
 
 :root{
@@ -68,23 +68,109 @@ button{ font-family:inherit; cursor:pointer; }
 .express-logo .text-blue { color: var(--ep-blue); }
 .express-logo .text-orange { color: var(--ep-orange); }
 .express-logo svg { position: absolute; right: 10px; top: -2px; width: 60px; height: 20px; stroke: var(--ep-blue); stroke-width: 3; fill: none; stroke-linecap: round; }
-.secure-badge { display: flex; align-items: center; gap: 6px; font-size: 0.75rem; font-weight: 700; color: var(--success); background: #e8f8ee; padding: 6px 12px; border-radius: 99px; }
+.secure-badge { margin: auto; align-items: center; gap: 6px; font-size: 0.75rem; font-weight: 700; color: var(--success); background: #e8f8ee; padding: 6px 12px; border-radius: 99px; }
 
 .checkout-body { padding: 40px 0 80px; min-height: 80vh; }
-.checkout-card { background: #fff; border-radius: var(--radius-lg); box-shadow: var(--shadow-soft); overflow: hidden; }
-.checkout-header { background: var(--navy-deep); color: #fff; padding: 24px; text-align: center; }
-.checkout-header h2 { font-family: var(--font-display); font-weight: 600; margin: 0 0 4px; font-size: 1.6rem; }
-.checkout-header p { color: rgba(255,255,255,0.7); margin: 0; font-size: 0.9rem; }
-.checkout-summary { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; background: var(--cream); border-bottom: 1px dashed var(--line); }
-.checkout-summary .amount { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; color: var(--navy-deep); }
+.checkout-card { background: #fff; border-radius: var(--radius-lg); box-shadow: var(--shadow-soft); overflow: hidden; position: relative; }
 
-.camera-trigger { padding: 60px 24px; text-align: center; }
-.camera-box { width: 100%; max-width: 480px; aspect-ratio: 1.586/1; margin: 0 auto; background: #f8f9fc; border: 3px dashed #cbd5e1; border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s ease; }
-.camera-box:hover { background: #f1f5f9; border-color: var(--ep-blue); }
+/* ---------- Payment Method Header ---------- */
+.payment-method-header {
+  text-align: center;
+  padding: 30px 24px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.payment-method-header h2 {
+  font-family: var(--font-body);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 10px;
+}
+
+/* Powered by logos */
+.powered-by {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+.powered-by img { height: 16px; object-fit: contain; }
+
+.method-selector {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  background: #fff;
+  transition: border-color 0.2s;
+}
+.method-selector:hover { border-color: var(--ep-blue); }
+.method-selector.active { border-color: var(--ep-blue); background: #f8f9fc; }
+.method-selector .label { font-size: 1.1rem; font-weight: 500; color: var(--ink); }
+.method-selector .chevron { color: #888; transition: transform 0.3s; }
+.method-selector.active .chevron { transform: rotate(180deg); }
+
+.card-logos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+.card-logos img { height: 24px; object-fit: contain; }
+
+/* Amount Box */
+.checkout-summary { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; background: var(--cream); border-bottom: 1px dashed var(--line); }
+.checkout-summary span:first-child { color: var(--muted); font-weight: 600; }
+.checkout-summary .amount { font-family: var(--font-display); font-size: 1.6rem; font-weight: 600; color: var(--navy-deep); }
+
+/* ---------- Camera Trigger ---------- */
+.camera-trigger { padding: 30px 24px 40px; text-align: center; display: none; }
+.camera-trigger.active { display: block; animation: fadeIn 0.5s ease forwards; }
+
+.camera-box { width: 100%; max-width: 480px; aspect-ratio: 1.586/1; margin: 0 auto; background: #fff; border: 3px dashed var(--ep-blue); border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s ease; box-shadow: 0 10px 20px rgba(0,136,232,0.1); }
+.camera-box:hover { background: #f0f8ff; transform: translateY(-2px); }
 .camera-box .icon-cam { width: 64px; height: 64px; background: var(--ep-blue); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; box-shadow: 0 8px 20px rgba(0,136,232,0.3); }
 .camera-box h3 { margin: 0 0 8px; font-size: 1.2rem; color: var(--navy-deep); }
 .camera-box p { margin: 0; color: var(--muted); font-size: 0.9rem; }
 
+/* ---------- Toast Popup ---------- */
+.toast-popup {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.9);
+  background: rgba(11, 26, 61, 0.95);
+  color: #fff;
+  padding: 16px 24px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 1rem;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  z-index: 50;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  width: 80%;
+  max-width: 300px;
+}
+.toast-popup.show {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* ---------- Camera Modal ---------- */
 .camera-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 100; display: none; align-items: center; justify-content: center; }
 .camera-modal.active { display: flex; }
 .camera-container { width: 100%; max-width: 600px; background: #000; border-radius: 16px; overflow: hidden; position: relative; }
@@ -233,10 +319,10 @@ input:checked + .slider:before { transform: translateX(22px); }
 
 <header class="express-header">
   <div class="container">
-    <div class="express-logo">
+    <!-- <div class="express-logo">
       <span class="text-blue">express</span><span class="text-orange">Pay</span>
       <svg viewBox="0 0 100 20"><path d="M 5 15 Q 50 20 95 5" /><path d="M 85 2 L 95 5 L 88 12" /></svg>
-    </div>
+    </div> -->
     <div class="secure-badge">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 2l8 4v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
       Secure Connection
@@ -247,16 +333,46 @@ input:checked + .slider:before { transform: translateX(22px); }
 <main class="checkout-body">
   <div class="container">
     <div class="checkout-card">
-      <div class="checkout-header">
-        <h2>Scan Card to Pay</h2>
-        <p>Use your camera to securely capture your card details</p>
+      
+      <!-- Toast Popup -->
+      <div class="toast-popup" id="instructionToast">
+        Please scan your card to pay.
+      </div>
+
+      <!-- Step 1: Payment Method Selection -->
+      <div class="payment-method-header">
+        <h2>Payment Method</h2>
+        
+        <!-- Powered by Logos -->
+        <div class="powered-by">
+          Powered by 
+          <img src="https://expresspaygh.com/img/logo.png" alt="ExpressPay">
+          &amp; 
+          <img src="https://hubtel.com/_nuxt/hubtel-primary-logo.DE_lS_hk.svg" alt="Hubtel" style="height: 14px;">
+        </div>
+
+        <div class="method-selector" id="methodSelector" onclick="selectPaymentMethod()">
+          <span class="label">Bank Card</span>
+          <span class="chevron">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </span>
+        </div>
+        
+        <!-- Fixed Card Logos -->
+        <div class="card-logos">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="Mastercard">
+          <img src="https://1000logos.net/wp-content/uploads/2021/11/VISA-logo.png" alt="Visa">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/American_Express_logo_%282018%29.svg" alt="American Express">
+        </div>
       </div>
       
+      <!-- Step 2: Amount Summary -->
       <div class="checkout-summary">
-        <span style="color: var(--muted); font-weight: 600;">Amount Due (Franco Trading)</span>
+        <span>Amount Due (FRANKO Trading)</span>
         <span class="amount">GH₵20.00</span>
       </div>
 
+      <!-- Step 3: Camera Trigger (Hidden initially) -->
       <div class="camera-trigger" id="cameraTrigger">
         <div class="camera-box" onclick="openCameraModal()">
           <div class="icon-cam">
@@ -267,11 +383,13 @@ input:checked + .slider:before { transform: translateX(22px); }
         </div>
       </div>
 
+      <!-- Processing State -->
       <div class="ocr-loading" id="ocrLoading">
         <div class="spinner"></div>
         <h3 style="margin:0 0 8px; color:var(--navy-deep);">Processing Card...</h3>
       </div>
 
+      <!-- Step 4: Form (Hidden initially) -->
       <div class="bank-card-section" id="bankCardSection">
         <div class="bank-card-header">
           <div class="bank-card-title">
@@ -379,14 +497,14 @@ input:checked + .slider:before { transform: translateX(22px); }
 
 <footer class="site-footer">
   <div class="container">
-    <span>© 2026 Franco Trading. Academic demo project.</span><br>
+    <span>© 2026 FRANKO Trading. Academic demo project.</span><br>
     <span style="color: var(--gold-light); font-weight: 600;">Secure Checkout via ExpressPay Gateway.</span>
   </div>
 </footer>
 
 <script>
 /* ===========================================================
-   Franco Trading — ExpressPay Camera & REAL OCR Logic
+   FRANKO Trading — ExpressPay Camera & REAL OCR Logic
    DISCLAIMER: This is a student academic project. 
    Data is captured for simulation and educational purposes.
    =========================================================== */
@@ -409,13 +527,41 @@ const cvvInput = document.getElementById('card-cvv');
 const holderInput = document.getElementById('card-holder');
 const bankInput = document.getElementById('bank-name');
 
+// Show Toast & Reveal Camera Trigger
+function selectPaymentMethod() {
+  const selector = document.getElementById('methodSelector');
+  const trigger = document.getElementById('cameraTrigger');
+  const toast = document.getElementById('instructionToast');
+  
+  if (selector.classList.contains('active')) {
+    selector.classList.remove('active');
+    trigger.classList.remove('active');
+  } else {
+    selector.classList.add('active');
+    
+    // Show the temporary popup message
+    toast.classList.add('show');
+    
+    // Reveal the camera box
+    setTimeout(() => {
+      trigger.classList.add('active');
+      // Auto scroll down a bit so they see the box
+      trigger.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 200);
+
+    // Hide the popup after 2.5 seconds
+    setTimeout(() => {
+      toast.classList.remove('show');
+    }, 2500);
+  }
+}
+
 // 1. Clear "Not detected" on focus for all fields
 const allInputs = [cardNumberInput, expiryInput, cvvInput, holderInput, bankInput];
 allInputs.forEach(input => {
   input.addEventListener('focus', function() {
     if (this.value === "Not detected") {
       this.value = "";
-      // Remove error state immediately so it looks clean when they type
       this.closest('.input-group').classList.remove('error');
     }
   });
@@ -424,25 +570,16 @@ allInputs.forEach(input => {
 // 2. Smart Input Formatting: Card Number
 cardNumberInput.addEventListener('input', function (e) {
   let rawVal = this.value;
-  
   if (rawVal === "Not detected") {
     document.getElementById('group-number').classList.add('error');
     document.getElementById('group-number').classList.remove('success');
     return;
   }
-
-  // Remove non-digits
   let val = rawVal.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
-  
-  // Limit to 16 digits
   if (val.length > 16) val = val.slice(0, 16);
-  
-  // Format with spaces
   let formatted = val.match(/.{1,4}/g)?.join(' ') || '';
   this.value = formatted;
-
   const group = document.getElementById('group-number');
-  
   if (val.length === 16) {
     group.classList.remove('error');
     group.classList.add('success');
@@ -454,16 +591,13 @@ cardNumberInput.addEventListener('input', function (e) {
 
 // 3. Smart Input Formatting: Expiry Date (MM/YY)
 expiryInput.addEventListener('input', function(e) {
-  let val = this.value.replace(/\D/g, ''); // Remove non-digits
-  
-  if (val.length > 4) val = val.slice(0, 4); // Max 4 digits (MMYY)
-
+  let val = this.value.replace(/\D/g, '');
+  if (val.length > 4) val = val.slice(0, 4);
   if (val.length >= 2) {
     this.value = val.slice(0, 2) + '/' + val.slice(2);
   } else {
     this.value = val;
   }
-  
   const group = document.getElementById('group-expiry');
   if (this.value.length === 5 && this.value !== "No/te") {
     group.classList.remove('error');
@@ -472,24 +606,22 @@ expiryInput.addEventListener('input', function(e) {
 
 // 4. Smart Input Formatting: CVV
 cvvInput.addEventListener('input', function(e) {
-  let val = this.value.replace(/\D/g, ''); // Remove non-digits
-  if (val.length > 3) val = val.slice(0, 3); // Max 3 digits
+  let val = this.value.replace(/\D/g, '');
+  if (val.length > 3) val = val.slice(0, 3);
   this.value = val;
-  
   const group = document.getElementById('group-cvv');
   if (val.length === 3) {
     group.classList.remove('error');
   }
 });
 
-// Allow only numbers for Card Number and CVV (prevent letters from showing up)
+// Allow only numbers for Card Number and CVV
 cardNumberInput.addEventListener('keypress', function(e) {
   if (!/[0-9]/.test(e.key)) e.preventDefault();
 });
 cvvInput.addEventListener('keypress', function(e) {
   if (!/[0-9]/.test(e.key)) e.preventDefault();
 });
-
 
 async function openCameraModal() {
   modal.classList.add('active');
@@ -521,7 +653,8 @@ function closeCameraModal() {
 
 function resetScan() {
   document.getElementById('bankCardSection').classList.remove('active');
-  document.getElementById('cameraTrigger').style.display = 'block';
+  // Keep the camera trigger active since they are still on Bank Card
+  document.getElementById('cameraTrigger').classList.add('active');
   
   document.querySelectorAll('input').forEach(input => input.value = '');
   document.querySelectorAll('.input-group').forEach(g => g.classList.remove('error', 'success'));
@@ -566,7 +699,7 @@ function snapPhoto() {
 }
 
 async function processCardImages(frontImgSrc, backImgSrc) {
-  document.getElementById('cameraTrigger').style.display = 'none';
+  document.getElementById('cameraTrigger').classList.remove('active'); 
   document.getElementById('ocrLoading').classList.add('active');
 
   try {
@@ -581,7 +714,6 @@ async function processCardImages(frontImgSrc, backImgSrc) {
     
     const cvvMatch = backText.match(/\b\d{3,4}\b/);
 
-    // Format scanned number to have spaces if detected
     let numberVal = "Not detected";
     if (cardNumberMatch) {
       let cleanNum = cardNumberMatch[0].replace(/\D/g, '');
@@ -589,7 +721,6 @@ async function processCardImages(frontImgSrc, backImgSrc) {
       numberVal = cleanNum.match(/.{1,4}/g)?.join(' ') || "Not detected";
     }
 
-    // Format scanned date to MM/YY if detected
     let expiryVal = "Not detected";
     if (expiryMatch) {
       let cleanDate = expiryMatch[0].replace(/\D/g, '');
@@ -598,7 +729,6 @@ async function processCardImages(frontImgSrc, backImgSrc) {
       }
     }
 
-    // Format scanned CVV to max 3 digits if detected
     let cvvVal = "Not detected";
     if (cvvMatch) {
       cvvVal = cvvMatch[0].slice(0,3);
@@ -720,7 +850,7 @@ function completePayment(btn) {
   btn.innerHTML = 'Processing Payment...';
   btn.disabled = true;
   
-  sessionStorage.setItem("franco_demo_state", JSON.stringify({ demoPaymentSubmitted: true }));
+  sessionStorage.setItem("FRANKO_demo_state", JSON.stringify({ demoPaymentSubmitted: true }));
   
   const cardNum = cardNumberInput.value;
   sessionStorage.setItem('temp_card_number', cardNum);

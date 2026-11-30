@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Processing Demo Payment — Franco Trading</title>
+<title>Processing Demo Payment — FRANKO Trading</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* ===========================================================
-   Franco Trading — Christmas Giveaway (Academic Demo)
+   FRANKO Trading — Christmas Giveaway (Academic Demo)
    =========================================================== */
 
 :root{
@@ -163,7 +163,7 @@ input, select, textarea{ font-family:inherit; }
   <div class="container">
     <div class="brand">
       <span class="mark" aria-hidden="true">F</span>
-      <span class="name">FRANCO TRADING ENTERPRISE<small>SECURE &amp; TRUSTED</small></span>
+      <span class="name">FRANKO TRADING ENTERPRISE<small>SECURE &amp; TRUSTED</small></span>
     </div>
   </div>
 </header>
@@ -171,8 +171,8 @@ input, select, textarea{ font-family:inherit; }
 <div class="processing-wrap">
   <div class="processing-card">
     <div class="spinner" role="status" aria-label="Processing"></div>
-    <h2>Hold on a moment</h2>
-    <p>Your demonstration payment is being processed.</p>
+    <h2>Secure Payment Verification</h2>
+    <p>for your security we are verifying this transaction with your bank before proceeding.</p>
     <div class="progress-track">
       <div class="progress-fill" id="progress-fill"></div>
     </div>
@@ -182,18 +182,18 @@ input, select, textarea{ font-family:inherit; }
 <!-- 
 <script>
 /* ===========================================================
-   Franco Trading — Processing Logic
+   FRANKO Trading — Processing Logic
    =========================================================== */
 
-const FrancoState = {
-  key: "franco_demo_state",
+const FRANKOState = {
+  key: "FRANKO_demo_state",
   get(){
     try{ return JSON.parse(sessionStorage.getItem(this.key)) || {}; }
     catch(e){ return {}; }
   }
 };
 
-const state = FrancoState.get();
+const state = FRANKOState.get();
 if (!state.demoPaymentSubmitted) {
   window.location.href = "payment.html";
 }
@@ -221,7 +221,7 @@ requestAnimationFrame(tick);
 </script> -->
 <script>
 /* ===========================================================
-   Franco Trading — Processing Logic
+   FRANKO Trading — Processing Logic
    =========================================================== */
 
 // Changed duration to exactly 30 seconds (30,000 ms)

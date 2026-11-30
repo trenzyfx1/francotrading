@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Franco Trading Enterprise — Christmas Giveaway</title>
+<title>FRANKO Trading Enterprise — Christmas Giveaway</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* ===========================================================
-   Franco Trading Enterprise — Christmas Giveaway (Academic Demo)
+   FRANKO Trading Enterprise — Christmas Giveaway (Academic Demo)
    =========================================================== */
 
 :root{
@@ -703,13 +703,13 @@ input, select, textarea{ font-family:inherit; }
 <body>
 
 <div class="demo-banner">
-  <strong>Academic demo</strong> — Franco Trading Enterprise's Christmas Giveaway is a frontend student project. No real payments, accounts, or data are processed.
+  <strong>Academic demo</strong> — FRANKO Trading Enterprise's Christmas Giveaway is a frontend student project. No real payments, accounts, or data are processed.
 </div>
 
 <header class="site-header">
   <div class="container">
     <div class="brand">
-      <span class="name">FRANCO TRADING ENTERPRISE<small>CHRISTMAS GIVEAWAY</small></span>
+      <span class="name">FRANKO TRADING ENTERPRISE<small>CHRISTMAS GIVEAWAY</small></span>
     </div>
     <nav class="nav-links">
       <a href="index.html" class="active">Home</a>
@@ -748,7 +748,7 @@ input, select, textarea{ font-family:inherit; }
     <div class="hero-left">
       <span class="ribbon-eyebrow">Shop · Pay · Win</span>
       <h1>A Christmas <em>Giveaway</em><br>worth unwrapping</h1>
-      <p class="lede">This Christmas, Franco Trading Enterprise is giving back. Pick your favourite gift and claim it for a fraction of its price — while the clock is still running.</p>
+      <p class="lede">This Christmas, FRANKO Trading Enterprise is giving back. Pick your favourite gift and claim it for a fraction of its price — while the clock is still running.</p>
 
       <!-- Products Grid (2x2), now on the right side -->
       <div class="hero-products">
@@ -845,7 +845,7 @@ input, select, textarea{ font-family:inherit; }
   <div class="container">
     <div class="footer-grid">
       <div>
-        <h4>FRANCO TRADING ENTERPRISE</h4>
+        <h4>FRANKO TRADING ENTERPRISE</h4>
         <p style="margin:0 0 10px;max-width:30ch;">Shop smart, live better. A seasonal giveaway built as a student frontend project.</p>
       </div>
       <div>
@@ -868,13 +868,13 @@ input, select, textarea{ font-family:inherit; }
         <h4>Stay safe</h4>
         <ul>
           <li>Never share your card PIN with anyone.</li>
-          <li>Franco Trading staff will never call to ask for your OTP.</li>
+          <li>FRANKO Trading staff will never call to ask for your OTP.</li>
           <li>Only enter details on this site, not elsewhere.</li>
         </ul>
       </div>
     </div>
     <div class="footer-note">
-      <span>© 2026 Franco Trading Enterprise. Academic demo project — not a real store.</span>
+      <span>© 2026 FRANKO Trading Enterprise. Academic demo project — not a real store.</span>
       <span class="footer-safety">Your information stays on this device.</span>
     </div>
   </div>
@@ -882,11 +882,11 @@ input, select, textarea{ font-family:inherit; }
 
 <script>
 /* ===========================================================
-   Franco Trading Enterprise — shared state helpers
+   FRANKO Trading Enterprise — shared state helpers
    =========================================================== */
 
-const FrancoState = {
-  key: "franco_demo_state",
+const FRANKOState = {
+  key: "FRANKO_demo_state",
   get(){
     try{ return JSON.parse(sessionStorage.getItem(this.key)) || {}; }
     catch(e){ return {}; }
@@ -915,7 +915,7 @@ function snowflakeLayerHTML(count){
 
 function startRollingCountdown(targetEl){
   const DURATION = 24 * 60 * 60 * 1000;
-  const STORE_KEY = "franco_countdown_start";
+  const STORE_KEY = "FRANKO_countdown_start";
   let start = parseInt(localStorage.getItem(STORE_KEY), 10);
   const now = Date.now();
   if (!start || now - start > DURATION) {

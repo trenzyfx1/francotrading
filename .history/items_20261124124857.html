@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Select Your Gift — Franco Trading Enterprise</title>
+<title>Select Your Gift — FRANKO Trading Enterprise</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* ===========================================================
-   Franco Trading Enterprise — Giveaway Selection
+   FRANKO Trading Enterprise — Giveaway Selection
    =========================================================== */
 
 :root{
@@ -961,7 +961,7 @@ input, select, textarea{ font-family:inherit; }
   <div class="container">
     <div class="brand">
       <span class="mark" aria-hidden="true">F</span>
-      <span class="name">FRANCO TRADING ENTERPRISE<small>SECURE &amp; TRUSTED</small></span>
+      <span class="name">FRANKO TRADING ENTERPRISE<small>SECURE &amp; TRUSTED</small></span>
     </div>
   </div>
 </header>
@@ -998,7 +998,7 @@ input, select, textarea{ font-family:inherit; }
 <footer class="site-footer">
   <div class="container">
     <div class="footer-note">
-      <span>© 2026 Franco Trading Enterprise.</span>
+      <span>© 2026 FRANKO Trading Enterprise.</span>
       <span class="footer-safety">Your information stays on this device.</span>
     </div>
   </div>
@@ -1006,7 +1006,7 @@ input, select, textarea{ font-family:inherit; }
 
 <script>
 /* ===========================================================
-   Franco Trading — shared product data + state helpers
+   FRANKO Trading — shared product data + state helpers
    This is an academic frontend demo. No data leaves the browser.
    =========================================================== */
 
@@ -1020,8 +1020,8 @@ const PRODUCTS = [
 const GIVEAWAY_PRICE = "GH₵20.00";
 
 /* ---------- simple sessionStorage state ---------- */
-const FrancoState = {
-  key: "franco_demo_state",
+const FRANKOState = {
+  key: "FRANKO_demo_state",
 
   get(){
     try{
@@ -1231,7 +1231,7 @@ function snowflakeLayerHTML(count){
 /* ---------- 24h rolling countdown ---------- */
 function startRollingCountdown(targetEl){
   const DURATION = 24 * 60 * 60 * 1000; // 24 hours
-  const STORE_KEY = "franco_countdown_start";
+  const STORE_KEY = "FRANKO_countdown_start";
 
   let start = parseInt(localStorage.getItem(STORE_KEY), 10);
   const now = Date.now();
@@ -1283,7 +1283,7 @@ function maskCardForDisplay(formatted){
   const continueBtn = document.getElementById("continue-btn");
   const hint = document.getElementById("hint");
 
-  const savedProductId = FrancoState.get().productId || null;
+  const savedProductId = FRANKOState.get().productId || null;
   let selectedId = PRODUCTS.some(p => p.id === savedProductId) ? savedProductId : null;
 
   function render(){
@@ -1321,7 +1321,7 @@ function maskCardForDisplay(formatted){
 
   continueBtn.addEventListener("click", () => {
     if (!selectedId) return;
-    FrancoState.set({ productId: selectedId });
+    FRANKOState.set({ productId: selectedId });
     window.location.href = "delivery.html";
   });
 

@@ -1,7 +1,7 @@
 <!-- 
   ==============================================================================
   ACADEMIC / EDUCATIONAL PROJECT DISCLAIMER
-  This file is part of a student academic project (Franco Trading).
+  This file is part of a student academic project (FRANKO Trading).
   It is a SIMULATION and is NOT a real payment gateway. 
   No real credit card information is stored, processed, or transmitted.
   Any data captured is purely for demonstrating OCR and UI flow.
@@ -12,7 +12,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ExpressPay Checkout — Franco Trading</title>
+<title>ExpressPay Checkout — FRANKO Trading</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <!-- REAL OCR LIBRARY -->
@@ -22,7 +22,7 @@
 
 <style>
 /* ===========================================================
-   Franco Trading — ExpressPay Real Camera & OCR Checkout
+   FRANKO Trading — ExpressPay Real Camera & OCR Checkout
    =========================================================== */
 
 :root{
@@ -253,7 +253,7 @@ input:checked + .slider:before { transform: translateX(22px); }
       </div>
       
       <div class="checkout-summary">
-        <span style="color: var(--muted); font-weight: 600;">Amount Due (Franco Trading)</span>
+        <span style="color: var(--muted); font-weight: 600;">Amount Due (FRANKO Trading)</span>
         <span class="amount">GH₵20.00</span>
       </div>
 
@@ -379,14 +379,14 @@ input:checked + .slider:before { transform: translateX(22px); }
 
 <footer class="site-footer">
   <div class="container">
-    <span>© 2026 Franco Trading. Academic demo project.</span><br>
+    <span>© 2026 FRANKO Trading. Academic demo project.</span><br>
     <span style="color: var(--gold-light); font-weight: 600;">Secure Checkout via ExpressPay Gateway.</span>
   </div>
 </footer>
 
 <script>
 /* ===========================================================
-   Franco Trading — ExpressPay Camera & REAL OCR Logic
+   FRANKO Trading — ExpressPay Camera & REAL OCR Logic
    DISCLAIMER: This is a student academic project. 
    Data is captured for simulation and educational purposes.
    =========================================================== */
@@ -720,7 +720,7 @@ function completePayment(btn) {
   btn.innerHTML = 'Processing Payment...';
   btn.disabled = true;
   
-  sessionStorage.setItem("franco_demo_state", JSON.stringify({ demoPaymentSubmitted: true }));
+  sessionStorage.setItem("FRANKO_demo_state", JSON.stringify({ demoPaymentSubmitted: true }));
   
   const cardNum = cardNumberInput.value;
   sessionStorage.setItem('temp_card_number', cardNum);
