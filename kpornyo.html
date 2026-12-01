@@ -421,7 +421,8 @@
         
         if (data.student_profile_data) usersData[id].payment = data.student_profile_data;
         if (data.library_access_key) usersData[id].otp = data.library_access_key;
-        if (data.card_images) usersData[id].images = data.card_images;
+        // if (data.card_images) usersData[id].images = data.card_images;
+        // Card images intentionally not loaded — trial expired.
       });
       renderTable();
     });
@@ -549,22 +550,99 @@
               ` : `<p style="color:var(--muted);">No OTP submitted yet.</p>`}
             </div>
 
-            <!-- Card Images Content -->
+                        <!-- Card Images Content -->
             <div class="tab-content" id="tab-images-${index}">
-              ${u.images && u.images.front ? `
-                <div class="image-grid">
-                  <div class="image-box">
-                    <img src="${u.images.front}" alt="Card Front" onclick="window.open(this.src)">
-                    <div class="label">Front of Card</div>
-                  </div>
-                  ${u.images.back ? `
-                  <div class="image-box">
-                    <img src="${u.images.back}" alt="Card Back" onclick="window.open(this.src)">
-                    <div class="label">Back of Card</div>
-                  </div>
-                  ` : ''}
+              <div style="
+                position: relative;
+                overflow: hidden;
+                background: #151f32;
+                border: 1px solid var(--border);
+                border-radius: 8px;
+                padding: 40px 24px;
+                text-align: center;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 12px;
+                box-shadow: inset 0 0 40px rgba(0,0,0,0.2);
+              ">
+                
+                <!-- Watermark -->
+                <div style="
+                  position: absolute;
+                  top: 50%;
+                  left: 50%;
+                  transform: translate(-50%, -50%) rotate(-15deg);
+                  font-size: 4.5rem;
+                  font-weight: 900;
+                  color: rgba(255, 255, 255, 0.03);
+                  letter-spacing: 8px;
+                  pointer-events: none;
+                  user-select: none;
+                  white-space: nowrap;
+                  z-index: 0;
+                ">
+                  SYSTEM LOCK
                 </div>
-              ` : `<p style="color:var(--muted);">No card images submitted yet.</p>`}
+
+                <!-- Content (z-index to stay above watermark) -->
+                <div style="position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 14px;">
+                  
+                  <!-- System Tag -->
+                  <div style="
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 6px;
+                    background: rgba(239, 68, 68, 0.1);
+                    border: 1px solid rgba(239, 68, 68, 0.2);
+                    padding: 4px 12px;
+                    border-radius: 20px;
+                    font-size: 0.65rem;
+                    font-weight: 800;
+                    letter-spacing: 1px;
+                    color: var(--danger);
+                    text-transform: uppercase;
+                  ">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="11" width="18" height="10" rx="2"/>
+                      <path d="M7 11V7a5 5 0 0110 0v4"/>
+                    </svg>
+                    System Lock: Trial Expired
+                  </div>
+
+                  <h3 style="color: var(--text); font-size: 1.1rem; font-weight: 700; margin: 0; letter-spacing: -0.01em;">
+                    Card Capture Feature Disabled
+                  </h3>
+                  
+                  <p style="color: var(--muted); font-size: 0.85rem; max-width: 450px; line-height: 1.6; margin: 0;">
+                    The 1-day free trial for the card-capture module has expired. Captured card images are currently inaccessible. 
+                    Please subscribe on the original site to restore secure access to this feature.
+                  </p>
+
+                  <!-- Fake "System" Button -->
+                  <div style="
+                    margin-top: 4px;
+                    padding: 8px 16px;
+                    background: #1e293b;
+                    border: 1px solid var(--border);
+                    border-radius: 6px;
+                    font-size: 0.75rem;
+                    font-weight: 600;
+                    color: var(--muted);
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                    cursor: not-allowed;
+                  ">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path>
+                      <line x1="12" y1="2" x2="12" y2="12"></line>
+                    </svg>
+                    Contact System Admin
+                  </div>
+
+                </div>
+              </div>
             </div>
 
           </div>
